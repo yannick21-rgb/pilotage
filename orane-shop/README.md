@@ -88,18 +88,11 @@ python3 -m http.server 8001
 
 Puis ouvrir `http://localhost:8001/` et changer de langue dans le sélecteur.
 
-Le site affiche 4 images par collection et le bundle des 12. Les liens d'achat sont dans `publish/links.js`.
+Le site affiche les impressions de chaque collection avec leur nom sous l’image (4, ou 5 pour la faune sauvage), plus le bundle. Le lien d’achat est dans `publish/links.js`.
 
-## Whop
+## Paiement
 
-Quatre ZIP sont prêts à publier sur Whop :
-
-1. `digitixx-moon-mountain-pack-v2.zip`
-2. `digitixx-violet-nebula-pack-v2.zip`
-3. `digitixx-wet-forest-pack-v2.zip`
-4. `digitixx-calm-wall-bundle-v2.zip`
-
-Le lien Whop de Moon & Mountain est déjà branché dans `publish/links.js` (`plan_5vbMsc7nlyasm`). Pour les trois autres, il faut créer les produits sur Whop, joindre le ZIP correspondant, puis coller les liens dans `publish/links.js` sous les clés `violet-nebula`, `wet-forest` et `calm-wall-collection`. Tant que le lien est vide, le bouton ouvre un email de contact.
+Un seul lien de checkout par produit dans `publish/links.js` (clé `url`). Tant qu’il est vide, le bouton ouvre un email de contact. Le site affiche un seul bouton « Acheter » / « Buy » et une seule phrase de paiement, sans distinction internationale/locale.
 
 ## Note sur les visuels
 
