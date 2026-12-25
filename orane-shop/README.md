@@ -72,7 +72,7 @@ Le site est une **page unique** avec i18n côté client : une seule source de co
 
 Langues : `en`, `fr`, `es`, `pt` (Portugal), `it`.
 
-Collections : moon-mountain, violet-nebula, wet-forest, wild-life (5 impressions), wedding-dress (4 impressions), et le bundle The Calm Wall (12).
+Collections : moon-mountain, violet-nebula, wet-forest, wild-life (5 impressions), wedding-dress (4 impressions), flowers (4 impressions), et le bundle The Calm Wall (12).
 
 - Pour modifier une description : éditer `publish/i18n.js`, clé `products.<id>.description` dans la langue voulue.
 - Pour ajouter une langue : dupliquer un bloc dans `i18n.js`, ajouter le code dans `LABELS` de `app.js`.
