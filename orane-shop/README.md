@@ -1,6 +1,6 @@
 # Digitixx — collections d'impressions numériques
 
-Boutique d'art mural numérique : 5 collections, 4 impressions par collection, plus un set de 5 impressions de faune sauvage et un bundle des 12.
+Boutique d'art mural numérique : 6 collections — 4 impressions chacune, sauf la faune sauvage à 5 — plus un bundle des 12.
 
 - Moon & Mountain — 8,99 € / 5 500 XOF
 - Violet Nebula — 6,99 € / 4 500 XOF
