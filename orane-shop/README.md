@@ -80,15 +80,35 @@ python3 build/build_rooms.py
 
 # 3. ZIP de vente
 python3 build/build_packs.py
+
+# 4. pages collections SEO (après modification de i18n.js)
+node build/build_collection_pages.js
 ```
 
 `build_digitix.py` est reproductible : il saute les images déjà complètes.
+`build_collection_pages.js` lit `publish/i18n.js` et écrit `publish/<lang>/collections/<slug>/index.html`, `publish/sitemap.xml` et `publish/robots.txt`.
 
 ## Site
 
 Le site déployé est dans `publish/` (dépôt Git dédié, Vercel : `https://digitix-blue.vercel.app/`). Un push sur `main` déploie automatiquement.
 
-Le site est une **page unique** avec i18n côté client : une seule source de contenu dans `publish/i18n.js`, rendue par `publish/app.js`. Changer de langue depuis le sélecteur EN / FR / ES / PT / IT remplace tout le texte en même temps (titres, descriptions, alt, tableaux, pied de page) sans rechargement et sans dupliquer les pages. L'URL garde le choix dans `?lang=xx`, et la sélection est mémorisée.
+L'accueil est une **page unique** avec i18n côté client : une seule source de contenu dans `publish/i18n.js`, rendu par `publish/app.js`. Changer de langue depuis le sélecteur EN / FR / ES / PT / IT remplace tout le texte en même temps (titres, descriptions, alt, tableaux, pied de page) sans rechargement et sans dupliquer les pages. L'URL garde le choix dans `?lang=xx`, et la sélection est mémorisée.
+
+### Pages collections (SEO)
+
+Chaque collection a aussi une page statique dédiée par langue : `/<lang>/collections/<slug>/` — 5 langues × 7 collections = 35 pages (le bundle utilise le slug `calm-wall`).
+
+Ces pages contiennent la galerie réelle des impressions avec légendes, le prix et le bouton d'achat, les formats/tailles, la note de licence et les collections associées. Chaque page a un `<title>` et une meta description propres, un canonical, des balises hreflang, des métadonnées OG/Twitter, et du JSON-LD `Product` + `BreadcrumbList`. Le nom de chaque collection sur l'accueil lien vers sa page (les cartes produits sont des liens).
+
+Le `sitemap.xml` liste l'accueil et les 35 pages avec les alternates hreflang ; `robots.txt` pointe vers le sitemap. Le sélecteur de langue d'une page collection navigue vers la même collection dans l'autre langue.
+
+Source unique : `publish/i18n.js`. Après une modification du contenu, régénérer :
+
+```bash
+node build/build_collection_pages.js
+```
+
+puis commiter les pages générées, `publish/sitemap.xml`, `publish/robots.txt` et le script. Les pages sont statiques : Vercel les sert directement.
 
 Langues : `en`, `fr`, `es`, `pt` (Portugal), `it`.
 
@@ -97,8 +117,8 @@ Collections : moon-mountain, violet-nebula, wet-forest, wild-life (5 impressions
 - Pour modifier une description : éditer `publish/i18n.js`, clé `products.<id>.description` dans la langue voulue.
 - Pour ajouter une langue : dupliquer un bloc dans `i18n.js`, ajouter le code dans `LABELS` de `app.js`.
 - Pour ajouter une collection : déposer ses livrables dans `products/<id>/image-01`, `image-02` … (avec les JPG `_web.jpg`), ajouter une entrée dans `products` de `i18n.js` (dans les 5 langues), l'ajouter à `ORDER` dans `app.js`, puis renseigner son lien dans `links.js`. Lancer ensuite `python3 build/build_site_assets.py` : il copie les images web dans `publish/images/<id>/` et régénère le héros de la collection. La nouvelle collection apparaît aussi automatiquement dans le sélecteur du hero d'accueil (liste des collections et vignettes des impressions).
-- Le héros d'accueil est un aperçu interactif en situation : trois pièces photos (`publish/mockups/rooms/salon.jpg`, `chambre.jpg`, `cuisine.jpg`) et un seul tableau encadré superposé au mur. Le client choisit la pièce (Salon / Chambre / Cuisine) et l'impression (collection + vignette) pour voir le rendu. Les positions du cadre par pièce sont dans `publish/style.css` (`#roomStage[data-room=…] .art-frame`).
-- Les photos des pièces viennent de Pexels (licence Pexels, usage libre) et sont dans `assets/rooms/` : salon par Rachel Claire (photo 4846459), chambre par Aljona Ovtšinnikova (28536695), cuisine par Alex Tyson (19966759). `build_rooms.py` les recadre en 4:5 et retire le petit cadre d'origine de la cuisine.
+- Le héros d'accueil est un aperçu interactif en situation : trois pièces photos (`publish/mockups/rooms/salon.jpg`, `chambre.jpg`, `cuisine.jpg`) contenant déjà leur cadre ou toile réels, et un seul tableau projeté dans ce cadre. Le client choisit la pièce (Salon / Chambre / Cuisine) et l'impression (collection + vignette) pour voir le rendu. Les coins réels du cadre / de la toile par pièce (quad dans l'image 1200x1500) sont dans `publish/app.js` (`ROOM_ART`) ; l'impression 4:5 est centrée sans déformation dans l'ouverture (passe-partout clair d'origine visible en haut/bas pour le salon et la chambre) ou recouvre la toile (cuisine), puis projetée en perspective par `matrix3d` avec un calque d'éclairage/ombre (`.art-light` dans `publish/style.css`). L'image de partage `og-preview.jpg` est composée avec la même projection.
+- Les photos des pièces viennent de Pexels (licence Pexels, usage libre) et sont dans `assets/rooms/` : salon par Paul Seling (photo 20553171), chambre par Monstera Production (6373506), cuisine par Charlotte May (5824895). `build_rooms.py` les recadre en 4:5 sans effacer le cadre / la toile d'origine ; les anciennes photos sont conservées dans `archive/rooms-v1/`.
 - `publish/fr/` redirige vers `index.html?lang=fr` pour les anciens liens.
 
 Tester en local :
