@@ -14,11 +14,61 @@ const LANGS = ["en", "fr", "es", "pt", "it"];
 const NAMES = { en: "English", fr: "Français", es: "Español", pt: "Português", it: "Italiano" };
 const HTML_LANG = { en: "en", fr: "fr", es: "es", pt: "pt-PT", it: "it" };
 const UI = {
-  en: { home: "Home", related: "Related collections", language: "Language" },
-  fr: { home: "Accueil", related: "Collections associées", language: "Langue" },
-  es: { home: "Inicio", related: "Colecciones relacionadas", language: "Idioma" },
-  pt: { home: "Início", related: "Coleções relacionadas", language: "Idioma" },
-  it: { home: "Home", related: "Collezioni correlate", language: "Lingua" }
+  en: {
+    home: "Home",
+    related: "Related collections",
+    language: "Language",
+    share: {
+      title: "Share this collection",
+      hint: "Share the link to this page — the images and the price are included.",
+      copy: "Copy link",
+      copied: "Link copied!"
+    }
+  },
+  fr: {
+    home: "Accueil",
+    related: "Collections associées",
+    language: "Langue",
+    share: {
+      title: "Partager cette collection",
+      hint: "Partage le lien de cette page : les images et le prix y sont inclus.",
+      copy: "Copier le lien",
+      copied: "Lien copié !"
+    }
+  },
+  es: {
+    home: "Inicio",
+    related: "Colecciones relacionadas",
+    language: "Idioma",
+    share: {
+      title: "Compartir esta colección",
+      hint: "Comparte el enlace de esta página: incluye las imágenes y el precio.",
+      copy: "Copiar enlace",
+      copied: "¡Enlace copiado!"
+    }
+  },
+  pt: {
+    home: "Início",
+    related: "Coleções relacionadas",
+    language: "Idioma",
+    share: {
+      title: "Partilhar esta coleção",
+      hint: "Partilha o link desta página: as imagens e o preço estão incluídos.",
+      copy: "Copiar link",
+      copied: "Link copiado!"
+    }
+  },
+  it: {
+    home: "Home",
+    related: "Collezioni correlate",
+    language: "Lingua",
+    share: {
+      title: "Condividi questa collezione",
+      hint: "Condividi il link di questa pagina: immagini e prezzo inclusi.",
+      copy: "Copia link",
+      copied: "Link copiato!"
+    }
+  }
 };
 const ORDER = [
   "moon-mountain",
@@ -27,7 +77,6 @@ const ORDER = [
   "wild-life",
   "wedding-dress",
   "flowers",
-  "calm-wall-collection"
 ];
 const BUNDLE = "calm-wall-collection";
 const LAST_MOD = "2026-12-25";
@@ -47,7 +96,7 @@ const esc = (value) =>
 const slugFor = (key) => (key === BUNDLE ? "calm-wall" : key);
 
 const priceNumber = (product) =>
-  product.price.eur.replace(/[^\d,]/g, "").replace(",", ".");
+  product.price.usd.replace(/[^\d,]/g, "").replace(",", ".");
 
 const imagesFor = (key, t) => {
   if (key === BUNDLE) {
@@ -93,12 +142,20 @@ const page = (lang, key) => {
       const rp = t.products[k];
       const rslug = slugFor(k);
       const rimg = k === BUNDLE ? "/images/moon-mountain/01.jpg" : `/images/${k}/01.jpg`;
-      return `<a class="related" href="/${lang}/collections/${rslug}/"><img src="${rimg}" alt="${esc(rp.name)}" loading="eager"><span><strong>${esc(rp.name)}</strong><br>${esc(rp.price.eur)}</span></a>`;
+      return `<a class="related" href="/${lang}/collections/${rslug}/"><img src="${rimg}" alt="${esc(rp.name)}" loading="eager"><span><strong>${esc(rp.name)}</strong><br>${esc(rp.price.usd)}</span></a>`;
     })
     .join("");
 
   const buyLabel = isBundle ? p.buyBundle : p.buy;
   const save = isBundle ? `<span class="save">${esc(p.save)}</span>` : "";
+  const imageUrl = BASE + "/" + (isBundle ? "images/moon-mountain/01.jpg" : `images/${key}/01.jpg`);
+  const shareText = `${p.name} — Digitixx`;
+  const shareWhatsApp = `https://wa.me/?text=${encodeURIComponent(shareText + "\n" + url)}`;
+  const shareFacebook = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`;
+  const shareX = `https://twitter.com/intent/tweet?url=${encodeURIComponent(url)}&text=${encodeURIComponent(shareText)}`;
+  const shareTelegram = `https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(p.name)}`;
+  const sharePinterest = `https://pinterest.com/pin/create/button/?url=${encodeURIComponent(url)}&media=${encodeURIComponent(imageUrl)}&description=${encodeURIComponent(p.name)}`;
+  const shareLinkedIn = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`;
 
   const productLd = {
     "@context": "https://schema.org",
@@ -193,7 +250,7 @@ const page = (lang, key) => {
       <h1>${esc(p.name)}</h1>
       <p class="lead">${esc(p.description)}</p>
       <div class="collection-buy">
-        <span class="price"><strong>${esc(p.price.eur)}</strong><span>${esc(p.count)}</span></span>
+        <span class="price"><strong>${esc(p.price.usd)}</strong><span>${esc(p.count)}</span></span>
         ${save}
         <button class="button" type="button" onclick="buy('${key}')">${esc(buyLabel)}</button>
       </div>
@@ -203,6 +260,26 @@ const page = (lang, key) => {
     <section class="section">
       <div class="wrap">
         <div class="${galleryClass}">${gallery}</div>
+      </div>
+    </section>
+
+    <section class="section share-section">
+      <div class="wrap">
+        <div class="share-head">
+          <h2>${esc(UI[lang].share.title)}</h2>
+          <p>${esc(UI[lang].share.hint)}</p>
+        </div>
+        <div class="share-buttons">
+          <a class="share-btn" href="${shareWhatsApp}" target="_blank" rel="noopener">WhatsApp</a>
+          <a class="share-btn" href="${shareFacebook}" target="_blank" rel="noopener">Facebook</a>
+          <a class="share-btn" href="${shareX}" target="_blank" rel="noopener">X</a>
+          <a class="share-btn" href="${shareTelegram}" target="_blank" rel="noopener">Telegram</a>
+          <a class="share-btn" href="${sharePinterest}" target="_blank" rel="noopener">Pinterest</a>
+          <a class="share-btn" href="${shareLinkedIn}" target="_blank" rel="noopener">LinkedIn</a>
+          <button class="share-btn share-copy" type="button" data-copy-url="${url}" data-copied="${esc(UI[lang].share.copied)}">${esc(UI[lang].share.copy)}</button>
+        </div>
+        <input class="share-url" type="text" value="${url}" readonly aria-label="${esc(UI[lang].share.copy)}">
+        <p class="share-status" data-share-status role="status" aria-live="polite"></p>
       </div>
     </section>
 
@@ -259,6 +336,7 @@ const page = (lang, key) => {
 
   <script src="/i18n.js"></script>
   <script src="/links.js"></script>
+  <script src="/share-v5.js"></script>
 </body>
 </html>`;
 };

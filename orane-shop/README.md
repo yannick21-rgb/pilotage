@@ -1,11 +1,13 @@
 # Digitixx — collections d'impressions numériques
 
-Boutique d'art mural numérique : 6 collections — 4 impressions chacune, sauf la faune sauvage à 5 — plus un bundle des 12.
+Boutique d'art mural numérique : 6 collections — 4 impressions chacune, sauf la faune sauvage à 5.
 
-- Moon & Mountain — 9,99 €
-- Violet Nebula — 9,99 €
-- Wet Forest — 9,99 €
-- The Calm Wall (bundle) — 24,99 €
+- Moon & Mountain — $9.99
+- Violet Nebula — $9.99
+- Wet Forest — $9.99
+- Wild Life — $11.99
+- The Wedding Dress — $9.99
+- Flowers — $9.99
 
 ## Contenu d'un pack
 
@@ -17,7 +19,7 @@ Chaque impression comprend :
 - `README.txt` (tailles, impression, prix)
 
 Un pack de collection contient 4 impressions, chacune dans son sous-dossier `image-01` à `image-04`, plus un `COLLECTION-README.txt`.
-Le bundle contient les 3 collections et un `CALMWALL-README.txt`.
+Le bundle The Calm Wall (12 impressions) existe encore dans `packs/` mais n’est plus proposé sur le site pour le moment.
 
 Le PNG maître 4000x5000 reste hors du ZIP : il sert à régénérer les PDF. Le ZIP contient les fichiers livrables au client.
 
@@ -44,7 +46,7 @@ orane-shop/
     generated/                # étapes de génération / staging du pipeline
   build/                      # scripts de génération
     build_digitix.py          # génère masters, JPG, PDF, web
-    build_site_assets.py      # images du site + héros de collection/bundle
+    build_site_assets.py      # images du site + héros de collection
     build_rooms.py            # photos des 3 pièces du hero interactif + image de partage
     build_packs.py            # crée les ZIP
   assets/                     # visuels marketing
@@ -96,11 +98,11 @@ L'accueil est une **page unique** avec i18n côté client : une seule source de 
 
 ### Pages collections (SEO)
 
-Chaque collection a aussi une page statique dédiée par langue : `/<lang>/collections/<slug>/` — 5 langues × 7 collections = 35 pages (le bundle utilise le slug `calm-wall`).
+Chaque collection a aussi une page statique dédiée par langue : `/<lang>/collections/<slug>/` — 5 langues × 6 collections = 30 pages.
 
 Ces pages contiennent la galerie réelle des impressions avec légendes, le prix et le bouton d'achat, les formats/tailles, la note de licence et les collections associées. Chaque page a un `<title>` et une meta description propres, un canonical, des balises hreflang, des métadonnées OG/Twitter, et du JSON-LD `Product` + `BreadcrumbList`. Le nom de chaque collection sur l'accueil lien vers sa page (les cartes produits sont des liens).
 
-Le `sitemap.xml` liste l'accueil et les 35 pages avec les alternates hreflang ; `robots.txt` pointe vers le sitemap. Le sélecteur de langue d'une page collection navigue vers la même collection dans l'autre langue.
+Le `sitemap.xml` liste l'accueil et les 30 pages avec les alternates hreflang ; `robots.txt` pointe vers le sitemap. Le sélecteur de langue d'une page collection navigue vers la même collection dans l'autre langue.
 
 Chaque page collection a un bloc **Partager** : WhatsApp, Facebook, X, Telegram, Pinterest (avec l'image principale) et LinkedIn, plus « Copier le lien » avec un champ de lien de secours. Les liens pointent vers la page dans la langue courante.
 
@@ -114,7 +116,7 @@ puis commiter les pages générées, `publish/sitemap.xml`, `publish/robots.txt`
 
 Langues : `en`, `fr`, `es`, `pt` (Portugal), `it`.
 
-Collections : moon-mountain, violet-nebula, wet-forest, wild-life (5 impressions), wedding-dress (4 impressions), flowers (4 impressions), et le bundle The Calm Wall (12).
+Collections : moon-mountain, violet-nebula, wet-forest, wild-life (5 impressions), wedding-dress (4 impressions), flowers (4 impressions).
 
 - Pour modifier une description : éditer `publish/i18n.js`, clé `products.<id>.description` dans la langue voulue.
 - Pour ajouter une langue : dupliquer un bloc dans `i18n.js`, ajouter le code dans `LABELS` de `app.js`.
@@ -132,7 +134,7 @@ python3 -m http.server 8001
 
 Puis ouvrir `http://localhost:8001/` et changer de langue dans le sélecteur.
 
-Le site affiche les impressions de chaque collection avec leur nom sous l’image (4, ou 5 pour la faune sauvage), plus le bundle. Le lien d’achat est dans `publish/links.js`.
+Le site affiche les impressions de chaque collection avec leur nom sous l’image (4, ou 5 pour la faune sauvage). Le lien d’achat est dans `publish/links.js`.
 
 ## Paiement
 
