@@ -102,6 +102,8 @@ Ces pages contiennent la galerie réelle des impressions avec légendes, le prix
 
 Le `sitemap.xml` liste l'accueil et les 35 pages avec les alternates hreflang ; `robots.txt` pointe vers le sitemap. Le sélecteur de langue d'une page collection navigue vers la même collection dans l'autre langue.
 
+Chaque page collection a un bloc **Partager** : WhatsApp, Facebook, X, Telegram, Pinterest (avec l'image principale) et LinkedIn, plus « Copier le lien » avec un champ de lien de secours. Les liens pointent vers la page dans la langue courante.
+
 Source unique : `publish/i18n.js`. Après une modification du contenu, régénérer :
 
 ```bash
