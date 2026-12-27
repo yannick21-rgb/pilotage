@@ -233,6 +233,7 @@ const page = (lang, key) => {
         <a href="/?lang=${lang}#collection">${esc(t.nav.collections)}</a>
         <a href="/?lang=${lang}#sizes">${esc(t.nav.sizes)}</a>
         <a href="/?lang=${lang}#how">${esc(t.nav.how)}</a>
+        <a href="/${lang}/gallery/">Gallery</a>
         ${lang === "en" ? '<a href="/en/journal/">Journal</a>' : ""}
         <a href="/?lang=${lang}#subscribe">Get notified</a>
         <div class="lang">
@@ -343,7 +344,8 @@ const page = (lang, key) => {
         <a href="/?lang=${lang}#collection">${esc(t.footer.collections)}</a> ·
         <a href="/?lang=${lang}#sizes">${esc(t.footer.sizes)}</a><br>
         <a href="/?lang=${lang}#subscribe">Get notified</a> ·
-        <a href="#" data-cookie-settings>Cookies</a><br>
+        <a href="#" data-cookie-settings>Cookies</a> ·
+        <a href="/${lang}/gallery/">Gallery</a><br>
         ${lang === "en" ? '<a href="/en/collections/">All collections</a><br><a href="/en/journal/">Journal</a><br>' : ""}
         ${esc(t.footer.license)} ${esc(t.footer.contact)} <a href="mailto:${CONTACT}">${CONTACT}</a>
       </div>
@@ -398,6 +400,14 @@ const journalUrls = [
   `${BASE}/en/journal/japandi-wall-art/`
 ];
 journalUrls.forEach((loc) => {
+  sitemapUrls.push(`  <url>
+    <loc>${loc}</loc>
+    <lastmod>${LAST_MOD}</lastmod>
+  </url>`);
+});
+
+const galleryUrls = LANGS.map((l) => `${BASE}/${l}/gallery/`);
+galleryUrls.forEach((loc) => {
   sitemapUrls.push(`  <url>
     <loc>${loc}</loc>
     <lastmod>${LAST_MOD}</lastmod>
