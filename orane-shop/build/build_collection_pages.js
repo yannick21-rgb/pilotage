@@ -206,7 +206,7 @@ const page = (lang, key) => {
   <meta property="og:description" content="${esc(p.description)}">
   <meta property="og:image" content="${BASE}/${(isBundle ? "images/moon-mountain/01.jpg" : `images/${key}/01.jpg`)}">
   <meta property="og:image:alt" content="${esc(p.name)}">
-  <meta property="og:locale" content="${lang === "pt" ? "pt_PT" : lang}">
+  <meta property="og:locale" content="${lang === "pt" ? "pt_PT" : lang === "en" ? "en_US" : lang}">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="${esc(p.name)} | Digitixx">
   <meta name="twitter:description" content="${esc(p.description)}">
@@ -397,7 +397,8 @@ const journalUrls = [
   `${BASE}/en/journal/minimalist-wall-art-ideas/`,
   `${BASE}/en/journal/how-to-print-wall-art-at-home/`,
   `${BASE}/en/journal/neutral-bedroom-decor/`,
-  `${BASE}/en/journal/japandi-wall-art/`
+  `${BASE}/en/journal/japandi-wall-art/`,
+  `${BASE}/en/journal/us-wall-art-prints/`
 ];
 journalUrls.forEach((loc) => {
   sitemapUrls.push(`  <url>
