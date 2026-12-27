@@ -214,6 +214,7 @@ const page = (lang, key) => {
   <link rel="icon" type="image/png" href="/brand/logo.png">
   <link rel="stylesheet" href="/style.css">
   <link rel="stylesheet" href="/collection.css">
+  <link rel="stylesheet" href="/extras.css">
   <script type="application/ld+json">${JSON.stringify(productLd)}</script>
   <script type="application/ld+json">${JSON.stringify(breadcrumbLd)}</script>
   <script src="/lang-auto.js"></script>
@@ -233,6 +234,7 @@ const page = (lang, key) => {
         <a href="/?lang=${lang}#sizes">${esc(t.nav.sizes)}</a>
         <a href="/?lang=${lang}#how">${esc(t.nav.how)}</a>
         ${lang === "en" ? '<a href="/en/journal/">Journal</a>' : ""}
+        <a href="/?lang=${lang}#subscribe">Get notified</a>
         <div class="lang">
           <select aria-label="${esc(UI[lang].language)}" onchange="try{localStorage.setItem('digitixx-lang', this.value)}catch(e){} if (this.value) window.location.href='/' + this.value + '/collections/${slug}/'">
             ${LANGS.map((l) => `<option value="${l}"${l === lang ? " selected" : ""}>${NAMES[l]}</option>`).join("")}
@@ -258,6 +260,7 @@ const page = (lang, key) => {
         <button class="button" type="button" onclick="buy('${key}')">${esc(buyLabel)}</button>
       </div>
       <p class="small-note">${esc(t.how.intro)}</p>
+      <p class="small-note">New collection? <a href="/?lang=${lang}#subscribe">Get an email</a>.</p>
     </section>
 
     <section class="section">
@@ -339,6 +342,8 @@ const page = (lang, key) => {
       <div>
         <a href="/?lang=${lang}#collection">${esc(t.footer.collections)}</a> ·
         <a href="/?lang=${lang}#sizes">${esc(t.footer.sizes)}</a><br>
+        <a href="/?lang=${lang}#subscribe">Get notified</a> ·
+        <a href="#" data-cookie-settings>Cookies</a><br>
         ${lang === "en" ? '<a href="/en/journal/">Journal</a><br>' : ""}
         ${esc(t.footer.license)} ${esc(t.footer.contact)} <a href="mailto:${CONTACT}">${CONTACT}</a>
       </div>
@@ -348,6 +353,8 @@ const page = (lang, key) => {
   <script src="/i18n.js"></script>
   <script src="/links.js"></script>
   <script src="/share-v5.js"></script>
+  <script src="/consent.js"></script>
+  <script src="/newsletter.js"></script>
 </body>
 </html>`;
 };
@@ -372,6 +379,11 @@ ORDER.forEach((key) => {
     sitemapUrls.push(xml);
   });
 });
+
+sitemapUrls.push(`  <url>
+    <loc>${BASE}/en/cookies/</loc>
+    <lastmod>${LAST_MOD}</lastmod>
+  </url>`);
 
 const journalUrls = [
   `${BASE}/en/journal/`,
