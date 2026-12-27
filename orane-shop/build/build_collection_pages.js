@@ -96,7 +96,7 @@ const esc = (value) =>
 const slugFor = (key) => (key === BUNDLE ? "calm-wall" : key);
 
 const priceNumber = (product) =>
-  product.price.usd.replace(/[^\d,]/g, "").replace(",", ".");
+  product.price.usd.replace(/[^\d.,]/g, "").replace(",", ".");
 
 const imagesFor = (key, t) => {
   if (key === BUNDLE) {
@@ -167,7 +167,7 @@ const page = (lang, key) => {
     offers: {
       "@type": "Offer",
       url: url,
-      priceCurrency: "EUR",
+      priceCurrency: "USD",
       price: priceNumber(p),
       availability: "https://schema.org/InStock",
       itemCondition: "https://schema.org/NewCondition"

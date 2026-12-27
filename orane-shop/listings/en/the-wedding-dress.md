@@ -1,6 +1,6 @@
 # The Wedding Dress — 4 prints
 
-**Price:** 9,99 € / 5,500 XOF
+**Price:** $9.99
 **Format:** instant digital download
 
 Four wedding-dress artworks: gowns I to IV in an ivory and champagne palette. Calm, editorial illustrations with a clear subject and a detailed finish, made for a bedroom, an office or a bridal corner.

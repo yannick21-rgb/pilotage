@@ -17,7 +17,7 @@ COLLECTIONS = {
     "moon-mountain": {
         "title_en": "Moon & Mountain",
         "title_fr": "Lune sur la Montagne",
-        "price_display": "9,99 €",
+        "price_display": "$9.99",
         "prints": [
             ("01", "Full Moon and Stars", "Pleine Lune et Étoiles"),
             ("02", "Lunar Surface", "Surface Lunaire"),
@@ -28,7 +28,7 @@ COLLECTIONS = {
     "violet-nebula": {
         "title_en": "Violet Nebula",
         "title_fr": "Nebuleuse Violette",
-        "price_display": "9,99 €",
+        "price_display": "$9.99",
         "prints": [
             ("01", "Gas Giant with Rings", "Géante Gazeux avec Anneaux"),
             ("02", "Nebula Gas Clouds and Stars", "Nébuleuse de Gaz et d’Étoiles"),
@@ -39,7 +39,7 @@ COLLECTIONS = {
     "wet-forest": {
         "title_en": "Wet Forest",
         "title_fr": "Forêt Humide",
-        "price_display": "9,99 €",
+        "price_display": "$9.99",
         "prints": [
             ("01", "Boreal Forest in Autumn", "Forêt Boréale en Automne"),
             ("02", "Forest during Blue Hour", "Forêt à l’Heure Bleue"),
@@ -50,7 +50,7 @@ COLLECTIONS = {
     "flowers": {
         "title_en": "Flowers",
         "title_fr": "Fleurs",
-        "price_display": "9,99 €",
+        "price_display": "$9.99",
         "prints": [
             ("01", "Blooming Peony", "Péonie en fleur"),
             ("02", "Cherry Branch at Twilight", "Branche de cerisier au crépuscule"),
@@ -61,7 +61,7 @@ COLLECTIONS = {
     "wedding-dress": {
         "title_en": "The Wedding Dress",
         "title_fr": "La Robe de Mariage",
-        "price_display": "9,99 €",
+        "price_display": "$9.99",
         "prints": [
             ("01", "Gown I", "Robe I"),
             ("02", "Gown II", "Robe II"),
@@ -158,7 +158,7 @@ What you get:
 - Each print: PDF 8x10, 11x14, 16x20, A4, A3 (300 dpi)
 - Each print: JPG 3000x3750 (300 dpi)
 
-Price: 24,99 €
+Price: $24.99
 
 License: personal, non-commercial use only. No resale, redistribution,
 or sharing of the files. Commercial use requires a separate license.

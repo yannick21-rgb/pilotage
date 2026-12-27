@@ -1,6 +1,6 @@
 # La Robe de Mariage — 4 impressions
 
-**Prix :** 9,99 € / 5 500 XOF
+**Prix :** $9.99
 **Format :** téléchargement numérique immédiat
 
 Quatre artworks de robe de mariage : robes I à IV dans une palette ivoire et champagne. Des illustrations éditoriales calmes, avec un sujet clair et un rendu détaillé, pour une chambre, un bureau ou un coin mariage.

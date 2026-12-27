@@ -1,6 +1,6 @@
 # Fleurs — 4 impressions
 
-**Prix :** 9,99 € / 5 500 XOF
+**Prix :** $9.99
 **Format :** téléchargement numérique immédiat
 
 Quatre artworks floraux : un macro de péonie en fleur, une branche de cerisier contre le ciel du crépuscule, des tulipes rouges dans l’herbe et des tournesols en champ. Des pièces vives et calmes pour le salon, le bureau ou la chambre.

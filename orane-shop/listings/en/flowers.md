@@ -1,6 +1,6 @@
 # Flowers — 4 prints
 
-**Price:** 9,99 € / 5,500 XOF
+**Price:** $9.99
 **Format:** instant digital download
 
 Four flower artworks: a blooming peony macro, a cherry branch against the twilight sky, red tulips in grass and sunflowers in a field. Bright, calm pieces for a living room, office or bedroom.
