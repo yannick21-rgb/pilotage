@@ -17,6 +17,7 @@ const UI = {
   en: {
     home: "Home",
     related: "Related collections",
+    journal: "Journal",
     language: "Language",
     share: {
       title: "Share this collection",
@@ -79,7 +80,7 @@ const ORDER = [
   "flowers",
 ];
 const BUNDLE = "calm-wall-collection";
-const LAST_MOD = "2026-12-25";
+const LAST_MOD = "2026-12-27";
 const CONTACT = "yannickhoundonou11@gmail.com";
 
 global.window = {};
@@ -215,6 +216,7 @@ const page = (lang, key) => {
   <link rel="stylesheet" href="/collection.css">
   <script type="application/ld+json">${JSON.stringify(productLd)}</script>
   <script type="application/ld+json">${JSON.stringify(breadcrumbLd)}</script>
+  <script src="/lang-auto.js"></script>
 </head>
 <body>
   <header>
@@ -230,8 +232,9 @@ const page = (lang, key) => {
         <a href="/?lang=${lang}#collection">${esc(t.nav.collections)}</a>
         <a href="/?lang=${lang}#sizes">${esc(t.nav.sizes)}</a>
         <a href="/?lang=${lang}#how">${esc(t.nav.how)}</a>
+        ${lang === "en" ? '<a href="/en/journal/">Journal</a>' : ""}
         <div class="lang">
-          <select aria-label="${esc(UI[lang].language)}" onchange="if (this.value) window.location.href='/' + this.value + '/collections/${slug}/'">
+          <select aria-label="${esc(UI[lang].language)}" onchange="try{localStorage.setItem('digitixx-lang', this.value)}catch(e){} if (this.value) window.location.href='/' + this.value + '/collections/${slug}/'">
             ${LANGS.map((l) => `<option value="${l}"${l === lang ? " selected" : ""}>${NAMES[l]}</option>`).join("")}
           </select>
         </div>
@@ -310,6 +313,13 @@ const page = (lang, key) => {
       </div>
     </section>
 
+    ${lang === "en" ? `
+    <section class="section">
+      <div class="wrap">
+        <div class="note"><strong>Planning your print?</strong> Read the guide to sizes, paper, printer settings and framing. <a href="/en/journal/how-to-print-wall-art-at-home/">How to print wall art at home →</a></div>
+      </div>
+    </section>` : ""}
+
     <section class="section">
       <div class="wrap">
         <div class="section-head">
@@ -329,6 +339,7 @@ const page = (lang, key) => {
       <div>
         <a href="/?lang=${lang}#collection">${esc(t.footer.collections)}</a> ·
         <a href="/?lang=${lang}#sizes">${esc(t.footer.sizes)}</a><br>
+        ${lang === "en" ? '<a href="/en/journal/">Journal</a><br>' : ""}
         ${esc(t.footer.license)} ${esc(t.footer.contact)} <a href="mailto:${CONTACT}">${CONTACT}</a>
       </div>
     </div>
@@ -360,6 +371,20 @@ ORDER.forEach((key) => {
     xml += `\n  </url>`;
     sitemapUrls.push(xml);
   });
+});
+
+const journalUrls = [
+  `${BASE}/en/journal/`,
+  `${BASE}/en/journal/minimalist-wall-art-ideas/`,
+  `${BASE}/en/journal/how-to-print-wall-art-at-home/`,
+  `${BASE}/en/journal/neutral-bedroom-decor/`,
+  `${BASE}/en/journal/japandi-wall-art/`
+];
+journalUrls.forEach((loc) => {
+  sitemapUrls.push(`  <url>
+    <loc>${loc}</loc>
+    <lastmod>${LAST_MOD}</lastmod>
+  </url>`);
 });
 
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
