@@ -344,7 +344,7 @@ const page = (lang, key) => {
         <a href="/?lang=${lang}#sizes">${esc(t.footer.sizes)}</a><br>
         <a href="/?lang=${lang}#subscribe">Get notified</a> ·
         <a href="#" data-cookie-settings>Cookies</a><br>
-        ${lang === "en" ? '<a href="/en/journal/">Journal</a><br>' : ""}
+        ${lang === "en" ? '<a href="/en/collections/">All collections</a><br><a href="/en/journal/">Journal</a><br>' : ""}
         ${esc(t.footer.license)} ${esc(t.footer.contact)} <a href="mailto:${CONTACT}">${CONTACT}</a>
       </div>
     </div>
@@ -379,6 +379,11 @@ ORDER.forEach((key) => {
     sitemapUrls.push(xml);
   });
 });
+
+sitemapUrls.push(`  <url>
+    <loc>${BASE}/en/collections/</loc>
+    <lastmod>${LAST_MOD}</lastmod>
+  </url>`);
 
 sitemapUrls.push(`  <url>
     <loc>${BASE}/en/cookies/</loc>
