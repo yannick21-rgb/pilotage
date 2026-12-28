@@ -398,7 +398,9 @@ const journalUrls = [
   `${BASE}/en/journal/how-to-print-wall-art-at-home/`,
   `${BASE}/en/journal/neutral-bedroom-decor/`,
   `${BASE}/en/journal/japandi-wall-art/`,
-  `${BASE}/en/journal/us-wall-art-prints/`
+  `${BASE}/en/journal/us-wall-art-prints/`,
+  `${BASE}/en/journal/us-wall-art-size-guide/`,
+  `${BASE}/en/journal/how-to-hang-wall-art/`
 ];
 journalUrls.forEach((loc) => {
   sitemapUrls.push(`  <url>
